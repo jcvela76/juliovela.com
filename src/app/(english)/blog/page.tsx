@@ -18,7 +18,7 @@ export default function BlogIndexPage() {
     <main className="min-h-screen bg-[color:var(--brand-soft)] text-[color:var(--brand-space)]">
       <section className="mx-auto w-full max-w-6xl px-4 py-12 md:px-8 md:py-16">
         <Link
-          href="/"
+          href="/en"
           className="text-sm font-semibold uppercase tracking-[0.28em] text-[color:var(--brand-red)] transition-colors hover:text-[color:var(--brand-space)]"
         >
           :// JULIO VELA

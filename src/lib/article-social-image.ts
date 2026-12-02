@@ -3,7 +3,7 @@ import path from "node:path";
 import { notFound } from "next/navigation";
 import { findApprovedBlogPostByLanguage, readApprovedBlogPostsByLanguage } from "@/lib/content/blog";
 
-type ArticleOpenGraphImageProps = {
+export type ArticleOpenGraphImageProps = {
   params: {
     slug: string;
   };

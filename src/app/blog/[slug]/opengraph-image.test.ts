@@ -5,7 +5,7 @@ import {
   contentType,
   generateStaticParams,
   size,
-} from "@/app/blog/[slug]/opengraph-image";
+} from "@/lib/article-social-image";
 
 describe("article Open Graph image", () => {
   it("uses the expected social preview dimensions", () => {

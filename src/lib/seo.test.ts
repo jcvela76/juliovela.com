@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { metadata } from "@/app/layout";
+import { metadata } from "@/components/site-document";
 import {
   createArticleOgImage,
   createBlogPostingJsonLd,
@@ -53,7 +53,7 @@ describe("SEO metadata helpers", () => {
     expect(metadata.icons).toMatchObject({
       icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
       shortcut: ["/icon.svg"],
-      apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
+      apple: [{ url: "/apple-icon", type: "image/png" }],
     });
   });
 

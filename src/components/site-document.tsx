@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import React from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { defaultOgImage, indexableRobots, siteMetadata } from "@/lib/seo";
-import "./globals.css";
+import "@/app/globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.baseUrl),
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     shortcut: ["/icon.svg"],
-    apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon", type: "image/png" }],
   },
   robots: indexableRobots,
   openGraph: {
@@ -40,14 +41,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  locale = "en",
 }: Readonly<{
   children: React.ReactNode;
+  locale?: "es" | "en";
 }>) {
+  // Local next start has no Vercel Analytics endpoint, even with NODE_ENV=production.
+  const analyticsEnabled = process.env.VERCEL === "1" && process.env.VERCEL_ENV !== "development";
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body className="min-h-screen bg-[color:var(--brand-soft)] text-[color:var(--brand-space)]">
         {children}
-        <Analytics />
+        {analyticsEnabled ? <Analytics /> : null}
       </body>
     </html>
   );

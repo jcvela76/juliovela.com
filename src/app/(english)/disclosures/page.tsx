@@ -13,7 +13,7 @@ export default function DisclosuresPage() {
     <main className="min-h-screen bg-[color:var(--brand-white)] text-[color:var(--brand-space)]">
       <section className="mx-auto flex min-h-screen w-full max-w-4xl flex-col justify-center px-4 py-16 md:px-8">
         <Link
-          href="/"
+          href="/en"
           className="text-sm font-semibold uppercase tracking-[0.28em] text-[color:var(--brand-red)] transition-colors hover:text-[color:var(--brand-space)]"
         >
           :// JULIO VELA

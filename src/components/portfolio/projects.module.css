@@ -1,0 +1,57 @@
+@font-face { font-family: "Portfolio Inter"; src: url("/portfolio-draft/inter.ttf") format("truetype"); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Portfolio Fraunces"; src: url("/portfolio-draft/fraunces.ttf") format("truetype"); font-style: normal; font-weight: 100 900; font-display: swap; }
+.projects, .case { font-family: "Portfolio Inter", Arial, sans-serif; background: white; }
+.projects { padding-bottom: 56px; outline: none; }
+.projects[id] { scroll-margin-top: 24px; }
+.intro { padding-top: 20px; }
+.label { margin: 0; color: var(--brand-red); font-size: 12px; font-weight: 600; line-height: 1.625; letter-spacing: .06em; }
+.introGrid { display: grid; align-items: end; gap: 16px; margin: 20px 0 32px; }
+.introGrid h2, .case h1 { font-size: 34px; font-weight: 600; letter-spacing: -.035em; line-height: 1.12; }
+.introGrid h2, .introGrid p { max-width: 460px; margin: 0; }
+.introGrid p { color: var(--brand-graphite); }
+.card { display: grid; min-width: 0; gap: 20px; padding-block: 28px; border-top: 1px solid #d9dcdf; scroll-margin-top: 24px; }
+.identity { display: flex; position: relative; min-width: 0; flex-direction: column; height: 204px; padding: 20px 24px; color: #f3f0e8; }
+.identity[data-project-identity="itsenjoyable"] { color: var(--brand-space); }
+.identity[data-project-identity="geo-agro"] { border-left: 6px solid #4f6f52; }
+.cover { display: none; font-size: 12px; }
+.logo { display: flex; min-height: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.logo img { display: block; flex-shrink: 0; object-fit: contain; max-width: 100%; }
+.agro { font-family: "Portfolio Fraunces", serif; font-size: 52px; line-height: 1.2; letter-spacing: -.52px; font-variation-settings: "SOFT" 0, "WONK" 1; }
+.summary { min-width: 0; }
+.titleRow { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-top: 12px; }
+.titleRow h3 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.arrow { margin-top: 4px; flex-shrink: 0; width: 24px; height: 24px; }
+.subtitle { max-width: 480px; margin: 16px 0 0; font-size: 18px; line-height: 1.375; }
+.status { margin: 20px 0 0; font-size: 16px; color: var(--brand-graphite); }
+.caseSurface { background: white; min-height: 100dvh; }
+.case { padding-top: 40px; padding-bottom: 80px; }
+.caseGrid { display: grid; min-width: 0; gap: 32px; margin-top: 28px; }
+.caseGrid > * { min-width: 0; }
+.caseStatus { margin-top: 16px; font-size: 16px; }
+.caseName { margin: 0 0 16px; color: var(--brand-red); font-size: 18px; font-weight: 600; }
+.case h1 { margin: 0; outline: none; }
+.case section { margin-top: 32px; }
+.case h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+.case section p { margin: 0; color: var(--brand-graphite); }
+.returnLink { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline !important; text-underline-offset: 4px; }
+.case .returnLink { margin-top: 40px; }
+.headerReturn { font-size: 14px; }
+@media (hover: hover) and (pointer: fine) { .card:hover h3 { color: var(--brand-red); } }
+@media (min-width: 800px) {
+  .projects { padding-bottom: 80px; }
+  .introGrid { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .introGrid h2 { font-size: 44px; }
+  .introGrid p { font-size: 17px; }
+  .card, .caseGrid { grid-template-columns: minmax(0,.85fr) minmax(0,1.5fr); }
+  .card { align-items: center; gap: 40px; }
+  .identity { height: 237px; }
+  .cover { display: block; }
+  .titleRow h3 { font-size: 36px; }
+  .subtitle { font-size: 23px; }
+  .status, .caseStatus { font-size: 14px; }
+  .case { padding-top: 64px; }
+  .caseName { font-size: 20px; }
+  .case h1 { font-size: 40px; }
+  .case section p { font-size: 18px; }
+}
+@media (min-width: 1024px) { .card, .caseGrid { gap: 64px; } }
