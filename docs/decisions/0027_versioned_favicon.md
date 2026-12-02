@@ -2,6 +2,8 @@
 
 Date: 2026-12-02 (America/New_York). Status: implemented and validated locally; preview restarted; not committed or deployed.
 
+Subsequent status: [0028](0028_favicon_vercel_preview.md) records the separately authorized local correction commit and protected Vercel Preview. The scope and results below describe the preceding local-only step; production remains unchanged.
+
 ## Scope and rationale
 
 Julio authorized correcting and validating the favicon URL locally, with preview stop/restart if needed, but no push or deployment. The published portfolio is checkpointed in local commit `d475a60`; this correction is a separate, unpublished change.
