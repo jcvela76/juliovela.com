@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { metadata } from "@/components/site-document";
 import {
   createArticleOgImage,
@@ -51,9 +53,17 @@ describe("SEO metadata helpers", () => {
 
   it("declares favicon and apple icon metadata", () => {
     expect(metadata.icons).toMatchObject({
-      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-      shortcut: ["/icon.svg"],
+      icon: [{ url: "/icon.svg?v=63151849dd76", type: "image/svg+xml" }],
+      shortcut: ["/icon.svg?v=63151849dd76"],
       apple: [{ url: "/apple-icon", type: "image/png" }],
+    });
+  });
+
+  it("revisions both favicon declarations when the approved SVG content changes", () => {
+    const revision = createHash("sha256").update(readFileSync("src/app/icon.svg")).digest("hex").slice(0, 12);
+    expect(metadata.icons).toMatchObject({
+      icon: [{ url: `/icon.svg?v=${revision}` }],
+      shortcut: [`/icon.svg?v=${revision}`],
     });
   });
 

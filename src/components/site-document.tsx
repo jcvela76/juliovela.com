@@ -4,6 +4,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { defaultOgImage, indexableRobots, siteMetadata } from "@/lib/seo";
 import "@/app/globals.css";
 
+// First 12 SHA-256 characters of src/app/icon.svg; the regression test enforces a new URL when it changes.
+const faviconUrl = "/icon.svg?v=63151849dd76";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.baseUrl),
   applicationName: siteMetadata.name,
@@ -17,8 +20,8 @@ export const metadata: Metadata = {
   publisher: siteMetadata.name,
   category: "technology",
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: ["/icon.svg"],
+    icon: [{ url: faviconUrl, type: "image/svg+xml" }],
+    shortcut: [faviconUrl],
     apple: [{ url: "/apple-icon", type: "image/png" }],
   },
   robots: indexableRobots,
