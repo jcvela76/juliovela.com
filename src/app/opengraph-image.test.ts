@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alt, contentType, size } from "@/app/opengraph-image";
+import { alt, contentType, size } from "@/components/legacy-opengraph-image";
 
 describe("default Open Graph image", () => {
   it("uses the expected social preview dimensions", () => {

@@ -1,0 +1,40 @@
+.experience, .footer { font-family: "Portfolio Inter", Arial, sans-serif; outline: none; }
+.experience { background: var(--brand-soft); min-height: calc(100svh - var(--portfolio-header-height)); display: flex; align-items: center; }
+.experience[id] { scroll-margin-top: 0; }
+.experienceInner { padding-block: 48px; }
+.label { margin: 0; color: var(--portfolio-text-red); font-size: 12px; font-weight: 600; line-height: 1.625; letter-spacing: .06em; }
+.experienceGrid { display: grid; gap: 32px; margin-top: 24px; }
+.experienceGrid > *, .method > *, .contactGrid > * { min-width: 0; }
+.experienceHeading, .methodHeading, .contactHeading { margin: 0; font-weight: 600; letter-spacing: -.035em; line-height: 1.12; }
+.experienceHeading { font-size: 36px; }
+.role { max-width: 330px; margin: 20px 0 0; font-size: 24px; font-weight: 600; line-height: 1.25; }
+.tenure { margin: 12px 0 0; color: var(--brand-graphite); }
+.contributions { min-width: 0; margin: 0; }
+.contributions > div { margin-top: 20px; }
+.contributions dt { font-weight: 600; }
+.contributions dd { margin: 4px 0 0; color: var(--brand-graphite); }
+.method { display: grid; gap: 20px; margin-top: 48px; border-top: 1px solid #c8ccd0; padding-top: 28px; }
+.methodHeading { max-width: 440px; margin-top: 20px; font-size: 32px; }
+.methodCopy { max-width: 550px; align-self: end; margin: 0; color: var(--brand-graphite); }
+.footer { background: var(--brand-space); color: var(--brand-white); }
+.footerInner { padding-top: 48px; padding-bottom: 28px; }
+.contactGrid { display: grid; gap: 24px; }
+.contactHeading { font-size: clamp(36px, 10.5vw, 40px); }
+.contactCopy { max-width: 400px; margin: 0; font-size: 17px; }
+.contactLink { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; gap: 12px; margin-top: 16px; font-size: 23px; text-decoration: none !important; }
+.contactLinkLabel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.footer a:focus-visible { outline-color: var(--brand-white); }
+.privacyLink { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.signature { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; border-top: 1px solid #555b63; padding-top: 20px; font-size: 12px; letter-spacing: .025em; }
+@media (min-width: 768px) {
+  .experienceInner { padding-block: 64px; }
+  .experienceGrid, .method, .contactGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+  .experienceHeading { font-size: 48px; }
+  .role { font-size: 28px; }
+  .method { margin-top: 64px; }
+  .methodHeading { font-size: 40px; }
+  .methodCopy { font-size: 17px; }
+  .footerInner { padding-top: 56px; }
+  .contactHeading { font-size: clamp(40px, 4vw, 56px); }
+  .contactLink { font-size: 28px; }
+}

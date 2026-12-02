@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { readApprovedBlogPosts } from "@/lib/content/blog";
 import { siteMetadata } from "@/lib/seo";
+import { portfolioProjects } from "@/lib/portfolio-projects";
+import { portfolioPublicPath } from "@/lib/portfolio-seo";
 
 const staticRoutes = [
-  { path: "/", priority: 1 },
   { path: "/blog", priority: 0.8 },
-  { path: "/privacy", priority: 0.2 },
+  { path: "/es/blog", priority: 0.8 },
   { path: "/disclosures", priority: 0.2 },
 ] as const;
 
@@ -27,5 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...articleEntries];
+  const portfolioEntries = (["es", "en"] as const).flatMap(locale => [undefined, ...portfolioProjects.map(project => project.id), "privacy"].map(id => ({
+    url: urlFor(portfolioPublicPath(locale, id)),
+    changeFrequency: "monthly" as const,
+    priority: id === undefined ? 1 : id === "privacy" ? 0.2 : 0.8,
+  })));
+  return [...portfolioEntries, ...staticEntries, ...articleEntries];
 }

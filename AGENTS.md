@@ -51,6 +51,13 @@ Favor practical, reusable content that can appear both on blog and LinkedIn, wit
 - If the required local runtime is unavailable, document the setup blocker and exact local command to run instead of installing or switching global versions.
 - Keep the repository clean and auditable.
 
+### UI design-engineering support
+- For UI components and interactions; button, menu, tooltip, modal, and panel states; transitions, animations, visual feedback; and visual polish/consistency reviews, read and apply the project-local [emil-design-eng skill](.agents/skills/emil-design-eng/SKILL.md) and only the references relevant to the task.
+- Treat it as complementary guidance: explicit user instructions, agreed scope, and project rules/approved design decisions take priority. Evaluate whether motion adds value before adding it; prioritize clarity, responsiveness, accessibility (including keyboard and reduced-motion support), and consistency.
+- Reuse existing components, dependencies, brand tokens, and patterns; preserve the devices and breakpoints in scope. The skill does not authorize new dependencies, UI changes, publication, or deployment. Figma explorations do not change the production brand without separate approval.
+- For authorized UI implementation, verify relevant interaction states and responsive layouts with available tools and the quality gates below. For reviews, distinguish observed defects from aesthetic suggestions and identify what was visually verified.
+- Codex discovers this repository-scoped skill through `.agents/skills`; it can also be requested explicitly as `$emil-design-eng`. Keep the upstream skill intact and its installation provenance in `skills-lock.json`; do not duplicate its contents here or install sibling skills implicitly.
+
 ## 8. Testing and Quality Rules
 - Every implementation task requires validation before handoff.
 - Include validation results for each task.
